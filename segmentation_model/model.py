@@ -9,9 +9,8 @@ from keras.optimizers import *
 from keras.callbacks import ModelCheckpoint, LearningRateScheduler
 from keras import backend as keras
 import keras.backend as K
-from keras_contrib.losses.jaccard import jaccard_distance
-from keras_contrib.losses.dssim import DSSIMObjective
-import cv2 
+import tensorflow as tf
+import cv2
 
 
 def jaccard_metric(y_true, y_pred):
@@ -20,11 +19,11 @@ def jaccard_metric(y_true, y_pred):
     jac = (intersection+100) / (sum_ - intersection+100)
     return jac
 
+def jaccard_distance(y_true, y_pred):
+    return 1 - jaccard_metric(y_true, y_pred)
 
 def ssim_keras(y_true, y_pred):
-       dssim = DSSIMObjective()
-       dssim = dssim(y_true, y_pred)
-       return (1 - 2 * dssim)
+       return tf.image.ssim(y_true, y_pred, max_val=1.0)
 
 
 def unet(pretrained_weights = None,input_size = (256,256,1)):
@@ -77,6 +76,6 @@ def unet(pretrained_weights = None,input_size = (256,256,1)):
     #model.summary() # if you want to have an overview of the architecture
 
     if(pretrained_weights):
-    	model.load_weights(pretrained_weights)
+	model.load_weights(pretrained_weights)
 
     return model

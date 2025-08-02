@@ -11,14 +11,14 @@ from datetime import datetime
 sess = tf.Session(config=tf.ConfigProto(log_device_placement=True))
 
 print("\nThese are your available webcams:")
-os.system("ls -ltrh /dev/video*")
+# os.system("ls -ltrh /dev/video*")
 
-webcam = input("\nPlease choose the device number you want to use (0 / 1): ")
+webcam = "0" #input("\nPlease choose the device number you want to use (0 / 1): ")
 
-createFile = input("\nDo you wish to save a log file of the results? (y / n)): ")
+createFile = "n" #input("\nDo you wish to save a log file of the results? (y / n)): ")
 
 if createFile == 'y':
-    fileName = input('\nPlease write the file name: ')
+    fileName = "log" #input('\nPlease write the file name: ')
 
 # OpenCV webcam vars
 eye_cascade = cv2.CascadeClassifier('./haar/haarcascade_eye_tree_eyeglasses.xml')
